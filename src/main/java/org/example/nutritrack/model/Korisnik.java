@@ -1,12 +1,17 @@
 package org.example.nutritrack.model;
 
+import jakarta.persistence.*;
 import org.example.nutritrack.model.enums.CiljIshrane;
 import org.example.nutritrack.model.enums.NivoAktivnosti;
 import org.example.nutritrack.model.enums.Spol;
 
+@Entity
 public class Korisnik {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String ime;
     private String prezime;
     private String email;
@@ -14,8 +19,14 @@ public class Korisnik {
     private Integer godine;
     private Double visina;
     private Double tezina;
+
+    @Enumerated(EnumType.STRING)
     private Spol spol;
+
+    @Enumerated(EnumType.STRING)
     private NivoAktivnosti nivoAktivnosti;
+
+    @Enumerated(EnumType.STRING)
     private CiljIshrane ciljIshrane;
 
     public Korisnik(){}

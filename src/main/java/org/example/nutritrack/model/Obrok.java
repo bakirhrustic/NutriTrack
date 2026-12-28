@@ -1,14 +1,24 @@
 package org.example.nutritrack.model;
 
+import jakarta.persistence.*;
 import org.example.nutritrack.model.enums.VrstaObroka;
 
 import java.time.LocalDate;
 
+@Entity
 public class Obrok {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private LocalDate datum;
+
+    @Enumerated(EnumType.STRING)
     private VrstaObroka vrstaObroka;
+
+    @ManyToOne
+    @JoinColumn(name = "korisnik_id")
     private Korisnik korisnik;
 
     public Obrok(){}

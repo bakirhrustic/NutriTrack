@@ -1,10 +1,22 @@
 package org.example.nutritrack.model;
 
+import jakarta.persistence.*;
+
+@Entity
 public class StavkaObroka {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "obrok_id")
     private Obrok obrok;
+
+    @ManyToOne
+    @JoinColumn(name = "namirnica_id")
     private Namirnica namirnica;
+
     private double kolicina;
 
     public StavkaObroka(){}

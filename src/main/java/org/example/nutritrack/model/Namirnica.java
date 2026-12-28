@@ -1,8 +1,14 @@
 package org.example.nutritrack.model;
 
+import jakarta.persistence.*;
+
+@Entity
 public class Namirnica {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String naziv;
     private double kalorije;
     private double proteini;
