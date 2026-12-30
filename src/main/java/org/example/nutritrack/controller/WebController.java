@@ -3,6 +3,7 @@ package org.example.nutritrack.controller;
 import jakarta.servlet.http.HttpServletRequest;
 import org.example.nutritrack.dto.ProfilPodaci;
 import org.example.nutritrack.dto.Registracija;
+import org.example.nutritrack.model.Korisnik;
 import org.example.nutritrack.service.KorisnikService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -11,6 +12,8 @@ import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
@@ -63,5 +66,23 @@ public class WebController {
         service.unesiPodatkeProfila(email, podaci);
 
         return "redirect:/dashboard";
+    }
+
+    @GetMapping("/dashboard")
+    public String prikaziDashboard(Authentication authentication, Model model){
+
+        String email = authentication.getName();
+
+        Korisnik korisnik = service.pronadjiPoEmailu(email);
+
+        double bmr = service.izracunajBMR(korisnik);
+        double tdee = service.izracunajTDEE(korisnik);
+        double dnevniCilj = service.izracunajDnevniCilj(korisnik);
+
+        model.addAttribute("bmr", bmr);
+        model.addAttribute("tdee", tdee);
+        model.addAttribute("dnevniCilj", dnevniCilj);
+
+        return "/dashboard";
     }
 }
