@@ -9,7 +9,9 @@ public class Namirnica {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(unique = true)
     private String naziv;
+
     private double kalorije;
     private double proteini;
     private double ugljikohidrati;
